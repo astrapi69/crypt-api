@@ -1,15 +1,16 @@
 [versions]
 gradle-plugin-nmcp-version = "1.6.2"
 gradle-plugin-pitest-version = "1.19.0"
-gradle-plugin-spotless-version = "8.12.0"
+gradle-plugin-spotless-version = "8.10.4"
+gradle-plugin-test-results-complete-version = "1.0"
 gradle-plugin-version-catalog-update-version = "1.1.2"
-gradle-plugin-versions-version = "0.67.0"
-japicmp-version = "0.28.0"
+gradle-plugin-versions-version = "0.61.0"
+japicmp-version = "0.26.5"
 junit-jupiter-params-version = "6.1.3"
 junit-jupiter-version = "6.1.3"
 junit-platform-launcher-version = "6.1.3"
 pitest-junit5-plugin-version = "1.2.3"
-pitest-version = "1.25.9"
+pitest-version = "1.30.1"
 silly-collection-version = "30.0"
 
 [libraries]
@@ -31,4 +32,5 @@ gradle-versions-plugin = { id = "io.github.ben-manes.versions", version.ref = "g
 nmcp-gradle-plugin = { id = "com.gradleup.nmcp", version.ref = "gradle-plugin-nmcp-version" }
 pitest-gradle-plugin = { id = "info.solidsoft.pitest", version.ref = "gradle-plugin-pitest-version" }
 spotless-plugin-gradle = { id = "com.diffplug.spotless", version.ref = "gradle-plugin-spotless-version" }
+test-results-complete = { id = "io.github.astrapi69.test-results-complete", version.ref = "gradle-plugin-test-results-complete-version" }
 version-catalog-update = { id = "nl.littlerobots.version-catalog-update", version.ref = "gradle-plugin-version-catalog-update-version" }
