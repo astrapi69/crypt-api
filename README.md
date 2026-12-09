@@ -206,8 +206,9 @@ own keyring; the fingerprints are what to compare.
 
 What a release consists of, in the order it is run (#57):
 
-1. **One pull request** from a `release/X.Y` branch with the CHANGELOG entry and `projectVersion`
-   without `-SNAPSHOT` (`docs: changelog for X.Y, and the version that carries it`), the full build
+1. **One pull request** from a `release/X.Y` branch (`release/X.Y.Z` for a patch release) with the
+   CHANGELOG entry and `projectVersion` without `-SNAPSHOT`
+   (`docs: changelog for X.Y, and the version that carries it`), the full build
    green on it. While it is open, the `release-freeze` check holds every other pull request into
    `develop`. For the fix of a security advisory that is not published yet, the entry carries one
    neutral SECURITY line and nothing else: no advisory id and no description of the defect or of
@@ -219,21 +220,22 @@ What a release consists of, in the order it is run (#57):
 3. **Verify on Central**, with the artifacts downloaded inside the command that checks them: the
    jar, pom, `.module`, `-sources.jar`, `-javadoc.jar`, and `gpg --verify` on the `.asc`, as in
    "Verifying the release signatures" above.
-4. **GitHub release** from the CHANGELOG entry. Where the release carries a security fix, its
-   advisory is published first, as soon as the artifacts are verified. Only then does the text of
-   the GitHub release name the advisory's id, and a pull request of its own against `develop` adds
-   that id to the neutral line of the CHANGELOG and changes nothing else: the description stays in
-   the advisory.
+4. **GitHub release** from the CHANGELOG entry, created as a draft and published only once every
+   run of the tagged commit is green. Where the release carries a security fix, its advisory is
+   published first, as soon as the artifacts are verified. Only then does the text of the GitHub
+   release name the advisory's id and the draft get published, and a pull request of its own
+   against `develop` adds that id to the neutral line of the CHANGELOG and changes nothing else:
+   the description stays in the advisory.
 5. **`master` follows the release**: a fast-forward where `master` is an ancestor of the tag
    (`git push origin "RELEASE-X.Y^{commit}:master"`), otherwise a merge of the tag on `master`, never
    a force push. Afterwards `git diff RELEASE-X.Y master` is empty - `master` is always the latest
    release, nothing else.
 6. **Open the next cycle**: `projectVersion` to the next `-SNAPSHOT`, and `apiBaselineVersion` to the
    release just made, so the compatibility gate compares against what is actually out.
-7. **Bump drafts in the consumers**: in every repository of the family that declares crypt-api
-   (crypt-data, mystic-crypt, lethenon and mystic-crypt-ui), a draft pull request that raises it to
-   the release and shows the build before and after it, so that a break shows the day the release
-   appears.
+7. **Bump drafts in the consumers**: in every repository of the family that declares crypt-api, a
+   draft pull request that raises it to the release and shows the build before and after it, so
+   that a break shows the day the release appears. A patch or minor release is taken over like any
+   other dependency update; a new major gets a change of its own, with migration notes.
 
 `./gradlew build` runs `apiCompatibility` as part of `check`: it compares the public API with release
 `apiBaselineVersion` from Maven Central and, within the same major version, fails on a binary or
@@ -242,7 +244,8 @@ accepts it; a higher major only reports it.
 
 **A security fix on its way to a release.** Until its advisory is published, nothing public says
 that a change is the fix of an advisory, or describes the defect: not the branch name, not the
-commit message, not the title or the body of the pull request, not a test plan and not the
+commit message, not the title or the body of the pull request, not the name or the messages of a
+test, not a test plan and not the
 CHANGELOG beyond the neutral line of step 1 (rules AG-032 and AG-117 of the
 [rules this family is developed by](https://github.com/astrapi69/astrapi69/blob/main/rules/core/security.md)).
 This holds whoever found the defect, the maintainer included ([SECURITY.md](SECURITY.md)). A fix
