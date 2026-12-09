@@ -22,9 +22,10 @@ could not keep.
 | 9.x     | :x:                | 17 and above |
 | < 9     | :x:                |              |
 
-The current release is **10.1**. If you are on an older line, the fix for a
-reported vulnerability will be an upgrade to the current one rather than a
-backport.
+The current release is the latest one on
+[Maven Central](https://central.sonatype.com/artifact/io.github.astrapi69/crypt-api).
+If you are on an older line, the fix for a reported vulnerability will be an
+upgrade to the current one rather than a backport.
 
 ## Reporting a Vulnerability
 
@@ -55,6 +56,24 @@ met. What is promised instead:
   unless you prefer otherwise
 - if it is not, or it turns out to be intended behaviour: an explanation of why,
   rather than silence
+
+### Until the advisory is published
+
+A security defect is handled in private until its advisory is published,
+whoever found it, the maintainer included: in a draft advisory and its private
+fork, not in a public issue. A public issue would describe the defect before a
+single user of a published release could update. Once the fixed release is out,
+the defect gets a published advisory naming the affected versions and the fixed
+one. The advisory follows the release on Maven Central, never precedes it.
+
+The release does not describe the defect ahead of the advisory either. Until
+the advisory is published, the fix carries no advisory id and no description of
+the defect in public: its branch, its commits, its pull request and its tests are worded
+neutrally, and
+the CHANGELOG carries one neutral line for it. The id and the description
+appear first in the advisory, which is published once the artifacts are
+verified on Maven Central, then in the text of the GitHub release and, as the
+id alone, in the CHANGELOG ("Releasing" in the README has the steps).
 
 ## What is in scope, and what only looks like it
 
