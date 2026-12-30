@@ -30,6 +30,9 @@ import java.io.File;
  * The interface {@link GenericObjectEncryptor} can encrypt a generic object and return the
  * encrypted result as {@link File} object
  *
+ * @param <T>
+ *            the generic type of the object to encrypt
+ *
  * @version 1.0
  * @author Asterios Raptis
  */
