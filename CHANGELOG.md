@@ -8,6 +8,8 @@ CHANGED:
 
 - build only: Gradle 9.9.4, test-results-complete 1.1 and version-catalog-update 1.1.3; the API comparison runs on
   japicmp 1.1.0
+- build only: a javadoc error or warning stops the build, so that none reaches the published -javadoc.jar. The two broken
+  links and the type parameter without a description that were there are corrected
 
 Version 10.3
 -------------

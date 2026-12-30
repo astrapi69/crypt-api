@@ -25,7 +25,7 @@
 package io.github.astrapi69.crypt.api;
 
 /**
- * Interface for decrypt {@link byte[]} objects.
+ * Interface for decrypt {@code byte[]} objects.
  *
  * @version 1.0
  * @author Asterios Raptis
