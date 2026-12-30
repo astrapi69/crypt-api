@@ -1,6 +1,14 @@
 ## Change log
 ----------------------
 
+Version 10.4-SNAPSHOT
+-------------
+
+CHANGED:
+
+- build only: Gradle 9.9.4, test-results-complete 1.1 and version-catalog-update 1.1.3; the API comparison runs on
+  japicmp 1.1.0
+
 Version 10.3
 -------------
 
