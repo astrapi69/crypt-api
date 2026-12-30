@@ -10,6 +10,7 @@ CHANGED:
   japicmp 1.1.0
 - build only: a javadoc error or warning stops the build, so that none reaches the published -javadoc.jar. The two broken
   links and the type parameter without a description that were there are corrected
+- the javadoc jar holds no web fonts any more, which made it about 4 MB larger; the pages use the fonts of the system
 
 Version 10.3
 -------------
